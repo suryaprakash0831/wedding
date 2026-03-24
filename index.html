@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surya ❤️ Mahalakshmi Wedding</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel&family=Great+Vibes&family=Playfair+Display&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  background: #FFFDF5;
+  color: #800000;
+  overflow-x: hidden;
+}
+
+/* Hero Section */
+.hero {
+  height: 100vh;
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+              url('https://images.unsplash.com/photo-1529634894957-1f1d9f6a45d0') center/cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #FFFDF5;
+}
+
+.hero h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 4rem;
+}
+
+.hero h2 {
+  font-family: 'Cinzel', serif;
+}
+
+/* Countdown */
+.countdown {
+  text-align: center;
+  padding: 40px;
+  background: #800000;
+  color: #FFFDF5;
+}
+
+.countdown div {
+  display: inline-block;
+  margin: 10px;
+  font-size: 1.5rem;
+}
+
+/* Events */
+.events {
+  padding: 50px;
+  text-align: center;
+}
+
+.event-card {
+  border: 2px solid #D4AF37;
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 400px;
+  border-radius: 10px;
+}
+
+/* RSVP */
+.rsvp {
+  padding: 50px;
+  background: #FFC30B;
+  text-align: center;
+}
+
+input, select, button {
+  padding: 10px;
+  margin: 10px;
+  width: 80%;
+  max-width: 300px;
+  border-radius: 5px;
+  border: none;
+}
+
+button {
+  background: #800000;
+  color: white;
+  cursor: pointer;
+}
+
+/* Gallery */
+.gallery {
+  padding: 50px;
+  text-align: center;
+}
+
+.gallery img {
+  width: 300px;
+  margin: 10px;
+  border-radius: 10px;
+}
+
+/* Footer */
+footer {
+  background: #800000;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <h1>Surya Prakash & Mahalakshmi</h1>
+    <h2>Beginning of a Sacred Journey</h2>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+<section class="countdown">
+  <h2>Wedding Countdown</h2>
+  <div id="timer"></div>
+</section>
+
+<!-- EVENTS -->
+<section class="events">
+  <h2>Wedding Event</h2>
+  <div class="event-card">
+    <h3>Muhurtham</h3>
+    <p>Sunday, February 22, 2026</p>
+    <p>10:30 AM</p>
+    <p>Grand Banquet Hall, Mysuru</p>
+    <a href="https://maps.google.com?q=Mysuru" target="_blank">View Map</a>
+  </div>
+</section>
+
+<!-- RSVP -->
+<section class="rsvp">
+  <h2>RSVP</h2>
+  <form onsubmit="submitForm(event)">
+    <input type="text" placeholder="Guest Name" required><br>
+    <select required>
+      <option value="">Will you attend?</option>
+      <option>Yes</option>
+      <option>No</option>
+    </select><br>
+    <input type="text" placeholder="Dietary Preferences"><br>
+    <button type="submit">Submit</button>
+  </form>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery">
+  <h2>Gallery</h2>
+  <img src="https://images.unsplash.com/photo-1519741497674-611481863552">
+  <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486">
+  <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc">
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>With love ❤️ Surya & Mahalakshmi</p>
+</footer>
+
+<!-- MUSIC -->
+<audio autoplay loop>
+  <source src="https://www.fesliyanstudios.com/play-mp3/387" type="audio/mpeg">
+</audio>
+
+<script>
+// Countdown Timer
+const weddingDate = new Date("2026-02-22T10:30:00").getTime();
+
+setInterval(() => {
+  const now = new Date().getTime();
+  const diff = weddingDate - now;
+
+  const days = Math.floor(diff / (1000*60*60*24));
+  const hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+  const mins = Math.floor((diff % (1000*60*60)) / (1000*60));
+
+  document.getElementById("timer").innerHTML =
+    `${days} Days ${hours} Hrs ${mins} Min`;
+}, 1000);
+
+// RSVP Form (Demo)
+function submitForm(e){
+  e.preventDefault();
+  alert("Thank you! RSVP submitted.");
+}
+</script>
+
+</body>
+</html>
